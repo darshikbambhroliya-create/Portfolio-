@@ -34,14 +34,12 @@ const Studies = () => {
         transition={{ duration: 0.5 }}
         className="text-center mb-12">
         <div className="flex items-center justify-center gap-2 mb-3">
-          <GraduationCap className="w-6 h-6 text-yellow-500" />
-          <span className="text-sm font-medium text-yellow-500">
-            MY EDUCATION
-          </span>
+          <GraduationCap className="w-6 h-6 text-primary" />
+          <span className="text-sm font-medium text-primary">MY EDUCATION</span>
         </div>
 
         <h2 className="text-3xl sm:text-4xl font-bold">
-          Studies & <span className="text-yellow-500">Education</span>
+          Studies & <span className="text-primary">Education</span>
         </h2>
 
         <p className="text-muted-foreground mt-3 max-w-xl mx-auto">
@@ -62,14 +60,14 @@ const Studies = () => {
               <div className="flex flex-col sm:flex-row gap-4">
                 {/* Icon */}
                 <div className="w-12 h-12 shrink-0 rounded-xl bg-yellow-500/10 flex items-center justify-center">
-                  <GraduationCap className="w-6 h-6 text-yellow-500" />
+                  <GraduationCap className="w-6 h-6 text-primary" />
                 </div>
 
                 <div className="flex-1 space-y-4">
                   {/* Degree */}
                   <div>
                     <div className="flex flex-wrap items-center gap-3 mb-2">
-                      <span className="text-xs font-medium px-3 py-1 rounded-full bg-yellow-500/10 text-yellow-500">
+                      <span className="text-xs font-medium px-3 py-1 rounded-full bg-yellow-500/10 text-primary">
                         {item.status}
                       </span>
                     </div>
@@ -84,12 +82,12 @@ const Studies = () => {
                   {/* Details */}
                   <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
                     <div className="flex items-center gap-2">
-                      <Calendar className="w-4 h-4 text-yellow-500" />
+                      <Calendar className="w-4 h-4 text-primary" />
                       {item.duration}
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <MapPin className="w-4 h-4 text-yellow-500" />
+                      <MapPin className="w-4 h-4 text-primary" />
                       {item.location}
                     </div>
                   </div>
@@ -102,7 +100,7 @@ const Studies = () => {
                   {/* Subjects */}
                   <div>
                     <div className="flex items-center gap-2 mb-3">
-                      <BookOpen className="w-4 h-4 text-yellow-500" />
+                      <BookOpen className="w-4 h-4 text-primary" />
                       <span className="text-sm font-medium">Key Subjects</span>
                     </div>
 

@@ -14,7 +14,7 @@ const HeroSection = () => {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5 }}>
           <h1 className="text-4xl md:text-6xl">
-            Hi, I'm <span className="text-yellow-500">Darshik Bambhroliya</span>
+            Hi, I'm <span className="text-primary">Darshik Bambhroliya</span>
           </h1>
           <p className="text-xl md:text-2xl text-muted-foreground mt-8">
             Full Stack Developer crafting modern web experiences

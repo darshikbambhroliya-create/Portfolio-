@@ -101,7 +101,7 @@ const GithubStreak = ({ username }: Props) => {
     <section id="github" className="container mx-auto px-4">
       <div className="text-center mb-6">
         <h1 className="text-3xl font-bold">
-          Github <span className="text-yellow-500"> Activities </span>
+          Github <span className="text-primary"> Activities </span>
         </h1>
       </div>
 
@@ -113,8 +113,8 @@ const GithubStreak = ({ username }: Props) => {
           className="space-y-6 sm:space-y-8">
           {/* Heading */}
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-full bg-yellow/10">
-              <GitCommit className="w-5 h-5 text-yellow-100" />
+            <div className="p-2 rounded-full bg-primary/10">
+              <GitCommit className="w-5 h-5 text-primary" />
             </div>
 
             <h3 className="text-lg sm:text-xl font-semibold">
@@ -130,7 +130,7 @@ const GithubStreak = ({ username }: Props) => {
               animate={{ scale: 1, opacity: 1 }}
               transition={{ delay: 0.1 }}
               className="p-4 rounded-lg bg-secondary/50 backdrop-blur-2xl">
-              <Calendar width={28} height={28} className="text-yellow-500" />
+              <Calendar width={28} height={28} className="text-primary" />
 
               <p className="text-muted-foreground mt-3">Current Streak</p>
 
@@ -143,7 +143,7 @@ const GithubStreak = ({ username }: Props) => {
               animate={{ scale: 1, opacity: 1 }}
               transition={{ delay: 0.2 }}
               className="p-4 rounded-lg bg-secondary/50 backdrop-blur-2xl">
-              <GitBranch width={28} height={28} className="text-yellow-500" />
+              <GitBranch width={28} height={28} className="text-primary" />
 
               <p className="text-muted-foreground mt-3">Total Contributions</p>
 
@@ -158,7 +158,7 @@ const GithubStreak = ({ username }: Props) => {
               animate={{ scale: 1, opacity: 1 }}
               transition={{ delay: 0.3 }}
               className="p-4 rounded-lg bg-secondary/50 backdrop-blur-2xl">
-              <Star width={28} height={28} className="text-yellow-500" />
+              <Star width={28} height={28} className="text-primary" />
 
               <p className="text-muted-foreground mt-3">Best Day Commits</p>
 
