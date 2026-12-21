@@ -25,26 +25,30 @@ const education = [
 
 const Studies = () => {
   return (
-    <section id="studies" className="container mx-auto px-4 py-16">
+    <section
+      id="studies"
+      className="container mx-auto px-6 py-24 scroll-mt-16 border-b border-border">
       {/* Section Heading */}
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="text-center mb-12">
-        <div className="flex items-center justify-center gap-2 mb-3">
-          <GraduationCap className="w-6 h-6 text-primary" />
-          <span className="text-sm font-medium text-primary">MY EDUCATION</span>
-        </div>
+        className="text-center mb-16">
+        <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-primary mb-3">
+          三 · 学歴 · Education
+        </p>
 
-        <h2 className="text-3xl sm:text-4xl font-bold">
-          Studies & <span className="text-primary">Education</span>
+        <h2 className="font-sans text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight">
+          Studies &amp; <span className="text-primary">Education</span>
         </h2>
 
-        <p className="text-muted-foreground mt-3 max-w-xl mx-auto">
-          My academic journey and the knowledge I've gained along the way.
+        <p className="text-muted-foreground mt-4 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
+          My academic journey and the knowledge I&apos;ve gained along the way.
         </p>
+        <div className="jp-divider mt-6">
+          <span className="hanko-seal w-2 h-2 rotate-45 inline-block" aria-hidden="true" />
+        </div>
       </motion.div>
 
       {/* Education Cards */}
@@ -52,42 +56,42 @@ const Studies = () => {
         {education.map((item, index) => (
           <motion.div
             key={item.degree}
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: index * 0.15 }}>
-            <Card className="p-5 sm:p-7 bg-card border-border/50 hover:border-yellow-500/40 transition-colors">
-              <div className="flex flex-col sm:flex-row gap-4">
+            transition={{ duration: 0.5, delay: index * 0.12 }}>
+            <Card className="relative rounded-none ring-0 p-7 sm:p-10 bg-card border border-border border-l-2 border-l-primary hover:border-primary/50 transition-colors">
+              <div className="flex flex-col sm:flex-row gap-6">
                 {/* Icon */}
-                <div className="w-12 h-12 shrink-0 rounded-xl bg-yellow-500/10 flex items-center justify-center">
-                  <GraduationCap className="w-6 h-6 text-primary" />
+                <div className="w-12 h-12 shrink-0 border border-primary/30 bg-primary/5 flex items-center justify-center">
+                  <GraduationCap className="w-5 h-5 text-primary" />
                 </div>
 
-                <div className="flex-1 space-y-4">
+                <div className="flex-1 space-y-5">
                   {/* Degree */}
-                  <div>
-                    <div className="flex flex-wrap items-center gap-3 mb-2">
-                      <span className="text-xs font-medium px-3 py-1 rounded-full bg-yellow-500/10 text-primary">
-                        {item.status}
-                      </span>
+                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+                    <div>
+                      <h3 className="font-sans text-xl sm:text-2xl font-semibold tracking-tight leading-snug">
+                        {item.degree}
+                      </h3>
+                      <p className="text-muted-foreground text-sm mt-1.5">
+                        {item.college}
+                      </p>
                     </div>
-
-                    <h3 className="text-lg sm:text-xl font-semibold">
-                      {item.degree}
-                    </h3>
-
-                    <p className="text-muted-foreground mt-1">{item.college}</p>
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent shrink-0 border-b border-accent/50 pb-0.5 self-start">
+                      完 · {item.status}
+                    </span>
                   </div>
 
                   {/* Details */}
-                  <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
+                  <div className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
                     <div className="flex items-center gap-2">
-                      <Calendar className="w-4 h-4 text-primary" />
+                      <Calendar className="w-3.5 h-3.5 text-primary" />
                       {item.duration}
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <MapPin className="w-4 h-4 text-primary" />
+                      <MapPin className="w-3.5 h-3.5 text-primary" />
                       {item.location}
                     </div>
                   </div>
@@ -98,17 +102,19 @@ const Studies = () => {
                   </p>
 
                   {/* Subjects */}
-                  <div>
+                  <div className="pt-5 border-t border-border/70">
                     <div className="flex items-center gap-2 mb-3">
-                      <BookOpen className="w-4 h-4 text-primary" />
-                      <span className="text-sm font-medium">Key Subjects</span>
+                      <BookOpen className="w-3.5 h-3.5 text-primary" />
+                      <span className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-foreground/80">
+                        Key Subjects
+                      </span>
                     </div>
 
                     <div className="flex flex-wrap gap-2">
                       {item.subjects.map((subject) => (
                         <span
                           key={subject}
-                          className="text-xs px-3 py-1.5 rounded-md bg-secondary text-secondary-foreground">
+                          className="font-mono text-[11px] px-3 py-1 border border-border bg-background/60 text-foreground/80">
                           {subject}
                         </span>
                       ))}

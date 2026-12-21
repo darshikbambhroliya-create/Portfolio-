@@ -1,43 +1,63 @@
 export const technologies = [
   {
     name: "React",
+    category: "Frontend",
+    role: "UI Library",
     logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
   },
   {
     name: "Next.js",
+    category: "Frontend",
+    role: "React Framework",
     logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
   },
   {
     name: "TypeScript",
+    category: "Frontend",
+    role: "Typed JavaScript",
     logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
   },
   {
+    name: "Redux",
+    category: "Frontend",
+    role: "State Management",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg",
+  },
+  {
     name: "Node.js",
+    category: "Backend & APIs",
+    role: "JS Runtime",
     logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
   },
   {
+    name: "GraphQL",
+    category: "Backend & APIs",
+    role: "Query Language",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg",
+  },
+  {
     name: "PostgreSQL",
+    category: "Databases",
+    role: "Relational DB",
     logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
   },
   {
     name: "MongoDB",
+    category: "Databases",
+    role: "Document DB",
     logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
   },
   {
     name: "Docker",
+    category: "DevOps & Workflow",
+    role: "Containers",
     logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
   },
   {
     name: "Git",
+    category: "DevOps & Workflow",
+    role: "Version Control",
     logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
-  },
-  {
-    name: "Redux",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg",
-  },
-  {
-    name: "GraphQL",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg",
   },
 ];
 export const projects = [
