@@ -82,14 +82,16 @@ const HeroSection = () => {
                 印
               </span>
             </div>
-            <Image
-              src={"/webdev.svg"}
-              alt="Developer illustration"
-              width={500}
-              height={500}
-              priority
-              className="w-full max-w-[400px] h-auto mx-auto"
-            />
+            <div className="relative overflow-hidden border border-border bg-[#f7f4ee] aspect-square">
+              <Image
+                src={"/hero-jp.jpg"}
+                alt="Japanese sumi-e illustration of a developer desk with laptop, matcha tea, pine branch, mountains, and vermilion sun"
+                fill
+                sizes="(max-width: 768px) 100vw, 420px"
+                priority
+                className="object-cover transition-transform duration-700 hover:scale-[1.02]"
+              />
+            </div>
             <figcaption className="mt-4 pt-3 border-t border-border/70 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
               <span>二〇二六 · Portfolio</span>
               <span className="text-foreground/80">Vol. 2026</span>
