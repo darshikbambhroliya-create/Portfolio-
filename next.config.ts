@@ -17,10 +17,24 @@ const nextConfig: NextConfig = {
   },
   images: {
     unoptimized: true,
-    domains: [
-      "images.unsplash.com",
-      "cdn.jsdelivr.net",
-      "raw.githubusercontent.com",
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "ik.imagekit.io",
+        pathname: "/m7gyno7ty/**",
+      },
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+      },
+      {
+        protocol: "https",
+        hostname: "cdn.jsdelivr.net",
+      },
+      {
+        protocol: "https",
+        hostname: "raw.githubusercontent.com",
+      },
     ],
   },
 };

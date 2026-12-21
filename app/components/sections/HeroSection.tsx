@@ -84,7 +84,7 @@ const HeroSection = () => {
             </div>
             <div className="relative overflow-hidden border border-border bg-[#f7f4ee] aspect-square">
               <Image
-                src={"/hero-jp.jpg"}
+                src={"https://ik.imagekit.io/m7gyno7ty/hero-jp.jpg"}
                 alt="Japanese sumi-e illustration of a developer desk with laptop, matcha tea, pine branch, mountains, and vermilion sun"
                 fill
                 sizes="(max-width: 768px) 100vw, 420px"
