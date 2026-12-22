@@ -4,7 +4,17 @@ import type { ComponentType } from "react";
 import { motion } from "framer-motion";
 import { technologies, type Technology } from "@/app/constant";
 import Image from "next/image";
-import { Code2, Database, Sparkles, Webhook } from "lucide-react";
+import {
+  Bot,
+  Brain,
+  Code2,
+  Database,
+  FileSearch,
+  MessageSquareCode,
+  Plug,
+  Sparkles,
+  Webhook,
+} from "lucide-react";
 import {
   SiCss,
   SiDocker,
@@ -58,7 +68,12 @@ const ICON_MAP: Record<string, IconComponent> = {
   mongodb: SiMongodb,
   sql: Database,
   redis: SiRedis,
+  llms: Brain,
+  agents: Bot,
+  mcp: Plug,
+  rag: FileSearch,
   langchain: SiLangchain,
+  prompt: MessageSquareCode,
   genai: Sparkles,
   docker: SiDocker,
   git: SiGit,

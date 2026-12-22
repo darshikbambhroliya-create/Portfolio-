@@ -110,7 +110,31 @@ export const technologies: Technology[] = [
     iconKey: "redis",
   },
 
-  // AI & LLM (2)
+  // AI & LLM (7)
+  {
+    name: "LLMs",
+    category: "AI & LLM",
+    role: "Language Models",
+    iconKey: "llms",
+  },
+  {
+    name: "AI Agents",
+    category: "AI & LLM",
+    role: "Autonomous Workflows",
+    iconKey: "agents",
+  },
+  {
+    name: "MCP",
+    category: "AI & LLM",
+    role: "Model Context Protocol",
+    iconKey: "mcp",
+  },
+  {
+    name: "RAG",
+    category: "AI & LLM",
+    role: "Retrieval Pipelines",
+    iconKey: "rag",
+  },
   {
     name: "LangChain",
     category: "AI & LLM",
@@ -118,11 +142,12 @@ export const technologies: Technology[] = [
     iconKey: "langchain",
   },
   {
-    name: "Generative AI Tools",
+    name: "Prompt Engineering",
     category: "AI & LLM",
-    role: "AI Workflows",
-    iconKey: "genai",
+    role: "Structured Prompting",
+    iconKey: "prompt",
   },
+  
 
   // DevOps & Tools (3)
   {
