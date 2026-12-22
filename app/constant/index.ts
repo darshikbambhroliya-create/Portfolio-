@@ -1,52 +1,147 @@
-export const technologies = [
+export interface Technology {
+  name: string;
+  category: string;
+  role?: string;
+  iconKey?: string;
+  logo?: string;
+  invertDark?: boolean;
+}
+
+export const technologies: Technology[] = [
+  // Frontend (8)
   {
     name: "React",
     category: "Frontend",
     role: "UI Library",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+    iconKey: "react",
   },
   {
     name: "Next.js",
     category: "Frontend",
     role: "React Framework",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
+    iconKey: "nextjs",
   },
   {
     name: "TypeScript",
     category: "Frontend",
     role: "Typed JavaScript",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
+    iconKey: "typescript",
+  },
+  {
+    name: "JavaScript",
+    category: "Frontend",
+    role: "Core Language",
+    iconKey: "javascript",
+  },
+  {
+    name: "Tailwind CSS",
+    category: "Frontend",
+    role: "Utility Styling",
+    iconKey: "tailwindcss",
+  },
+  {
+    name: "Shadcn",
+    category: "Frontend",
+    role: "UI Components",
+    iconKey: "shadcn",
+  },
+  {
+    name: "HTML 5",
+    category: "Frontend",
+    role: "Semantic Markup",
+    iconKey: "html5",
+  },
+  {
+    name: "CSS3",
+    category: "Frontend",
+    role: "Layout & Styles",
+    iconKey: "css3",
   },
 
+  // Backend & APIs (4)
   {
     name: "Node.js",
     category: "Backend & APIs",
     role: "JS Runtime",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
+    iconKey: "nodejs",
   },
   {
+    name: "Express.js",
+    category: "Backend & APIs",
+    role: "Web Framework",
+    iconKey: "express",
+  },
+  {
+    name: "REST API",
+    category: "Backend & APIs",
+    role: "API Architecture",
+    iconKey: "rest",
+  },
+  {
+    name: "Prisma ORM",
+    category: "Backend & APIs",
+    role: "Type-Safe ORM",
+    iconKey: "prisma",
+  },
+
+  // Databases & Caching (4)
+  {
     name: "PostgreSQL",
-    category: "Databases",
+    category: "Databases & Caching",
     role: "Relational DB",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
+    iconKey: "postgresql",
   },
   {
     name: "MongoDB",
-    category: "Databases",
+    category: "Databases & Caching",
     role: "Document DB",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
+    iconKey: "mongodb",
   },
   {
+    name: "SQL",
+    category: "Databases & Caching",
+    role: "Query Language",
+    iconKey: "sql",
+  },
+  {
+    name: "Redis",
+    category: "Databases & Caching",
+    role: "In-Memory Cache",
+    iconKey: "redis",
+  },
+
+  // AI & LLM (2)
+  {
+    name: "LangChain",
+    category: "AI & LLM",
+    role: "LLM Framework",
+    iconKey: "langchain",
+  },
+  {
+    name: "Generative AI Tools",
+    category: "AI & LLM",
+    role: "AI Workflows",
+    iconKey: "genai",
+  },
+
+  // DevOps & Tools (3)
+  {
     name: "Docker",
-    category: "DevOps & Workflow",
+    category: "DevOps & Tools",
     role: "Containers",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
+    iconKey: "docker",
   },
   {
     name: "Git",
-    category: "DevOps & Workflow",
+    category: "DevOps & Tools",
     role: "Version Control",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
+    iconKey: "git",
+  },
+  {
+    name: "GitHub",
+    category: "DevOps & Tools",
+    role: "Code Hosting",
+    iconKey: "github",
   },
 ];
 export const projects = [

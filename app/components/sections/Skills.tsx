@@ -1,8 +1,30 @@
 "use client";
 
+import type { ComponentType } from "react";
 import { motion } from "framer-motion";
-import { technologies } from "@/app/constant";
+import { technologies, type Technology } from "@/app/constant";
 import Image from "next/image";
+import { Code2, Database, Sparkles, Webhook } from "lucide-react";
+import {
+  SiCss,
+  SiDocker,
+  SiExpress,
+  SiGit,
+  SiGithub,
+  SiHtml5,
+  SiJavascript,
+  SiLangchain,
+  SiMongodb,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiPostgresql,
+  SiPrisma,
+  SiReact,
+  SiRedis,
+  SiShadcnui,
+  SiTailwindcss,
+  SiTypescript,
+} from "@icons-pack/react-simple-icons";
 
 const KANJI_NUMERALS = [
   "一",
@@ -17,13 +39,42 @@ const KANJI_NUMERALS = [
   "十",
 ];
 
-const DARK_INVERT_NAMES = new Set(["next.js", "express", "prisma", "vercel", "github"]);
+type IconComponent = ComponentType<{ className?: string }>;
 
-type TechItem = (typeof technologies)[number] & {
-  category?: string;
-  role?: string;
-  invertDark?: boolean;
+const ICON_MAP: Record<string, IconComponent> = {
+  react: SiReact,
+  nextjs: SiNextdotjs,
+  typescript: SiTypescript,
+  javascript: SiJavascript,
+  tailwindcss: SiTailwindcss,
+  shadcn: SiShadcnui,
+  html5: SiHtml5,
+  css3: SiCss,
+  nodejs: SiNodedotjs,
+  express: SiExpress,
+  rest: Webhook,
+  prisma: SiPrisma,
+  postgresql: SiPostgresql,
+  mongodb: SiMongodb,
+  sql: Database,
+  redis: SiRedis,
+  langchain: SiLangchain,
+  genai: Sparkles,
+  docker: SiDocker,
+  git: SiGit,
+  github: SiGithub,
 };
+
+const DARK_INVERT_NAMES = new Set([
+  "next.js",
+  "express",
+  "express.js",
+  "prisma",
+  "prisma orm",
+  "vercel",
+  "github",
+  "shadcn",
+]);
 
 const getGridColsClass = (count: number) => {
   if (count <= 1) return "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3";
@@ -34,31 +85,38 @@ const getGridColsClass = (count: number) => {
 
 const formatCount = (count: number) => String(count).padStart(2, "0");
 
-const TechTile = ({ tech }: { tech: TechItem }) => {
+const TechTile = ({ tech }: { tech: Technology }) => {
+  const Icon = tech.iconKey ? ICON_MAP[tech.iconKey] : undefined;
   const shouldInvertDark =
     tech.invertDark ?? DARK_INVERT_NAMES.has(tech.name.toLowerCase());
 
   return (
-    <div className="group flex items-center gap-3.5 p-4 border border-border/80 bg-background/60 hover:bg-card hover:border-primary/60 transition-all duration-200">
+    <div className="group flex items-center gap-3.5 p-3.5 border border-border/80 bg-background/60 hover:bg-card hover:border-primary/60 transition-all duration-200">
       <div className="w-10 h-10 shrink-0 border border-border bg-card flex items-center justify-center group-hover:border-primary/40 transition-colors">
-        <Image
-          src={tech.logo}
-          alt={tech.name}
-          width={24}
-          height={24}
-          className={
-            shouldInvertDark
-              ? "object-contain dark:invert opacity-85 group-hover:opacity-100 transition-opacity"
-              : "object-contain opacity-85 group-hover:opacity-100 transition-opacity"
-          }
-        />
+        {Icon ? (
+          <Icon className="w-[18px] h-[18px] text-foreground/80 group-hover:text-primary transition-colors" />
+        ) : tech.logo ? (
+          <Image
+            src={tech.logo}
+            alt={tech.name}
+            width={22}
+            height={22}
+            className={
+              shouldInvertDark
+                ? "object-contain dark:invert opacity-85 group-hover:opacity-100 transition-opacity"
+                : "object-contain opacity-85 group-hover:opacity-100 transition-opacity"
+            }
+          />
+        ) : (
+          <Code2 className="w-[18px] h-[18px] text-foreground/75 group-hover:text-primary transition-colors" />
+        )}
       </div>
       <div className="min-w-0">
         <p className="font-sans text-sm font-medium tracking-tight text-foreground group-hover:text-primary transition-colors truncate">
           {tech.name}
         </p>
         {tech.role ? (
-          <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground truncate mt-0.5">
+          <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-muted-foreground truncate mt-0.5">
             {tech.role}
           </p>
         ) : null}
@@ -68,8 +126,8 @@ const TechTile = ({ tech }: { tech: TechItem }) => {
 };
 
 const Skills = () => {
-  const grouped = (technologies as TechItem[]).reduce<
-    Array<{ category: string; items: TechItem[] }>
+  const grouped = technologies.reduce<
+    Array<{ category: string; items: Technology[] }>
   >((acc, tech) => {
     const category = tech.category?.trim() || "Other";
     const existing = acc.find((group) => group.category === category);
@@ -102,8 +160,8 @@ const Skills = () => {
         </div>
 
         <p className="text-sm text-muted-foreground max-w-sm leading-relaxed md:text-right">
-          The core tools and technologies I rely on to design, build, and ship
-          production web applications.
+          {formatCount(technologies.length)} core technologies and tools I use
+          to design, build, and ship full-stack and AI-powered web applications.
         </p>
       </motion.div>
 
@@ -116,7 +174,7 @@ const Skills = () => {
               key={group.category}
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.4, delay: idx * 0.05 }}
               className="grid grid-cols-1 md:grid-cols-12 gap-6 p-6 sm:p-8 items-start">
               {/* Left Category Rail */}
@@ -126,7 +184,7 @@ const Skills = () => {
                     {numeral}
                   </span>
                   <span className="h-3 w-px bg-border" aria-hidden="true" />
-                  <h3 className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-foreground">
+                  <h3 className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-foreground">
                     {group.category}
                   </h3>
                 </div>
